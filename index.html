@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Siz uchun maxsus taklifnoma 💌</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg1:#1b0f2e;--bg2:#3a1442;--bg3:#6b1f4d;--text:#fff4f8;--muted:#e8c3d3;--gold:#ffd27a;--pink:#ff7aa8;--glass:rgba(255,255,255,.1);--line:rgba(255,255,255,.22);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg1:#2b1240;--bg2:#561a4c;--bg3:#8a2a55}}
+:root[data-theme="light"]{--bg1:#2b1240;--bg2:#561a4c;--bg3:#8a2a55}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);
+background:linear-gradient(170deg,var(--bg1),var(--bg2) 55%,var(--bg3));background-attachment:fixed;overflow-x:hidden}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.lights{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:26px;z-index:3;display:flex;justify-content:space-around;pointer-events:none}
+.lights i{width:10px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin-top:6px;animation:tw 1.6s ease-in-out infinite;box-shadow:0 0 14px currentColor;background:currentColor}
+.lights i:nth-child(4n+1){color:#ff5a7e}.lights i:nth-child(4n+2){color:#ffd27a;animation-delay:.4s}.lights i:nth-child(4n+3){color:#7ad9ff;animation-delay:.8s}.lights i:nth-child(4n){color:#8dffb0;animation-delay:1.2s}
+@keyframes tw{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+.wrap{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:46px 16px 50px}
+.hero{text-align:center;padding:14px 4px 6px}
+.bell{font-size:58px;display:inline-block;transform-origin:50% 0;animation:swing 2.4s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+h1{margin:8px 0 8px;font-size:30px;line-height:1.15;background:linear-gradient(90deg,var(--gold),var(--pink),var(--gold));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.hero p{margin:0;color:var(--muted);font-size:16px;line-height:1.55}
+.list{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+.opt{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:var(--text);cursor:pointer;
+padding:16px 16px 16px 14px;border-radius:22px;border:2px solid var(--line);overflow:hidden;
+background:linear-gradient(120deg,var(--c1),var(--c2));backdrop-filter:blur(6px);
+opacity:0;transform:translateY(30px);animation:rise .7s cubic-bezier(.2,.9,.3,1.2) forwards;animation-delay:var(--d);transition:transform .2s,box-shadow .2s,border-color .2s}
+@keyframes rise{to{opacity:1;transform:none}}
+.opt::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 5s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes sweep{60%,100%{transform:translateX(120%)}}
+.opt:active{transform:scale(.97)}
+.num{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:rgba(255,255,255,.2);border:1px solid var(--line)}
+.em{flex:none;font-size:40px;animation:bob 3s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px) rotate(-5deg)}}
+.tx{flex:1;min-width:0}.tx b{display:block;font-size:20px}.tx span{font-size:13.5px;color:rgba(255,255,255,.82)}
+.chk{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.6);display:grid;place-items:center;font-size:16px;color:transparent;transition:all .25s}
+.opt[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,210,122,.35),0 10px 30px rgba(255,210,122,.25);transform:scale(1.02)}
+.opt[aria-pressed="true"] .chk{background:var(--gold);border-color:var(--gold);color:#5a2140;animation:pop .45s}
+.opt[aria-pressed="true"] .em{animation:jump .9s ease-in-out infinite}
+@keyframes pop{0%{transform:scale(.3)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes jump{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-10px) scale(1.18)}}
+.k1{--c1:#6f4020;--c2:#b0743a}.k2{--c1:#1f6a4a;--c2:#4aa66d}.k3{--c1:#9a5a12;--c2:#e0a030}.k4{--c1:#a3234f;--c2:#e8648c}.k5{--c1:#a3141c;--c2:#e8392f}
+.panel{margin-top:18px;padding:16px;border-radius:22px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px)}
+label{display:block;font-size:14px;color:var(--muted);margin:12px 0 6px}label:first-child{margin-top:0}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:14px;border:2px solid var(--line);background:rgba(0,0,0,.25);color:var(--text)}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.send{display:block;text-align:center;text-decoration:none;margin-top:20px;padding:17px;border-radius:18px;font-weight:800;font-size:18px;color:#4a1535;
+background:linear-gradient(135deg,var(--gold),#ffb36b,var(--pink));background-size:200% auto;animation:shine 3s linear infinite;box-shadow:0 10px 28px rgba(255,160,120,.4)}
+.send[aria-disabled="true"]{opacity:.4;pointer-events:none;animation:none;box-shadow:none}
+.copy{display:block;width:100%;margin-top:10px;padding:12px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin-top:10px;min-height:18px}
+.preview{display:none;margin-top:12px;padding:12px;border-radius:14px;background:rgba(0,0,0,.28);font-size:14px;line-height:1.5;white-space:pre-wrap}
+#mus{position:fixed;z-index:6;right:12px;top:calc(env(safe-area-inset-top,0px) + 34px);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.35);color:#fff;font-size:20px;cursor:pointer;display:none}
+#intro{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;
+background:linear-gradient(170deg,#1b0f2e,#3a1442 55%,#6b1f4d);transition:opacity .8s,transform .8s}
+#intro.gone{opacity:0;transform:scale(1.15);pointer-events:none}
+#intro .env{font-size:96px;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.15) rotate(4deg)}}
+#intro h2{margin:0;font-size:26px;color:var(--gold)}#intro p{margin:0;color:var(--muted)}
+#open{margin-top:10px;padding:16px 34px;border-radius:999px;border:0;font:inherit;font-size:18px;font-weight:800;color:#4a1535;cursor:pointer;background:linear-gradient(135deg,var(--gold),var(--pink));box-shadow:0 0 0 0 rgba(255,210,122,.7);animation:ring 1.8s infinite}
+@keyframes ring{70%{box-shadow:0 0 0 22px rgba(255,210,122,0)}100%{box-shadow:0 0 0 0 rgba(255,210,122,0)}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="lights" id="lights"></div>
+<button id="mus" type="button" aria-label="Musiqa">🔔</button>
+
+<div id="intro">
+  <div class="env">💌</div>
+  <h2>Sizga maxsus maktub bor</h2>
+  <p>Ochish uchun bosing ✨ (ovozni yoqing 🔔)</p>
+  <button id="open" type="button">Ochish</button>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="bell">🔔</div>
+    <h1>Sizni uchrashuvga taklif qilaman</h1>
+    <p>Qishki fayzli kunlarda birga vaqt o‘tkazsak yaxshi bo‘lardi. Yoqqanini tanlang, bir nechtasini ham belgilash mumkin 🌨️</p>
+  </div>
+
+  <div class="list" id="opts">
+    <button class="opt k1" style="--d:.15s" data-v="Koffe" aria-pressed="false"><span class="num">1</span><span class="em">☕</span><span class="tx"><b>Koffe</b><span>Issiq koffe, iliq suhbat</span></span><span class="chk">✓</span></button>
+    <button class="opt k2" style="--d:.3s" data-v="Sayr qilish" aria-pressed="false"><span class="num">2</span><span class="em">🌲</span><span class="tx"><b>Sayr qilish</b><span>Qor ustida sekin qadamlar</span></span><span class="chk">✓</span></button>
+    <button class="opt k3" style="--d:.45s" data-v="Boon" aria-pressed="false"><span class="num">3</span><span class="em">🥐</span><span class="tx"><b>Boon</b><span>Mazali joyda birga o‘tirish</span></span><span class="chk">✓</span></button>
+    <button class="opt k4" style="--d:.6s" data-v="Safiya" aria-pressed="false"><span class="num">4</span><span class="em">🌹</span><span class="tx"><b>Safiya</b><span>Go‘zal kechaga go‘zal joy</span></span><span class="chk">✓</span></button>
+    <button class="opt k5" style="--d:.75s" data-v="KFC" aria-pressed="false"><span class="num">5</span><span class="em">🍗</span><span class="tx"><b>KFC</b><span>Qarsildoq tovuq va kulgi</span></span><span class="chk">✓</span></button>
+  </div>
+
+  <div class="panel">
+    <label for="guest">Ismingiz (ixtiyoriy)</label>
+    <input id="guest" type="text" maxlength="40" placeholder="Ismingizni yozing...">
+    
+    <label for="other">Boshqa g‘oyangiz bormi?</label>
+    <input id="other" type="text" maxlength="80" placeholder="Masalan: park, kino...">
+    
+    <div class="row">
+      <div><label for="date">Kun</label><input id="date" type="date"></div>
+      <div><label for="time">Soat</label><input id="time" type="time"></div>
+    </div>
+    
+    <label for="note">Aytmoqchi bo‘lgan gapingiz</label>
+    <textarea id="note" rows="2" maxlength="200" placeholder="Ixtiyoriy"></textarea>
+  </div>
+
+  <a id="send" class="send" aria-disabled="true" href="#" target="_blank" rel="noopener">Tanlovimni yuborish 💖</a>
+  <button id="copy" class="copy" type="button">Xabarni nusxalash</button>
+  <div class="hint" id="hint">Avval kamida bitta variantni tanlang</div>
+  <div class="preview" id="preview"></div>
+</div>
+
+<script>
+(function(){
+var TG="bludbad211",chosen=[];
+var $=function(i){return document.getElementById(i)};
+var L=$("lights");for(var i=0;i<14;i++)L.appendChild(document.createElement("i"));
+
+/* Qor animatsiyasi */
+var cv=$("snow"),cx=cv.getContext("2d"),W,H,fl=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener("resize",rs);
+for(var n=0;n<70;n++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.8,s:Math.random()*.9+.4,d:Math.random()*Math.PI*2});
+(function f(){cx.clearRect(0,0,W,H);cx.fillStyle="rgba(255,255,255,.85)";
+fl.forEach(function(p){p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>H+5){p.y=-5;p.x=Math.random()*W}
+cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()});requestAnimationFrame(f)})();
+
+/* Musiqa: Carol of the Bells to'liqroq ohangi */
+var ac=null,on=false,timer=null,step=0,nextT=0;
+var N={D4:293.66,Eb4:311.13,F4:349.23,Fs4:369.99,G4:392.00,A4:440.00,Bb4:466.16,C5:523.25,D5:587.33,Eb5:622.25,F5:698.46,Fs5:739.99,G5:783.99,A5:880.00,Bb5:932.33};
+var OST=[N.Bb4,N.A4,N.Bb4,N.G4]; /* Asosiy takrorlanuvchi motif (Bb A Bb G) */
+var MEL=[
+  /* 1-qism: pauza */
+  0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0,
+  /* 2-qism: yuqori ohang */
+  N.D5,N.C5,N.D5,N.Bb4, N.D5,N.C5,N.D5,N.Bb4, N.D5,N.C5,N.D5,N.Bb4, N.D5,N.C5,N.D5,N.Bb4,
+  /* 3-qism: avj nuqtasi */
+  N.G5,N.F5,N.Eb5,N.D5, N.F5,N.Eb5,N.D5,N.C5, N.Eb5,N.D5,N.C5,N.Bb4, N.D5,N.C5,N.D5,N.G4,
+  /* 4-qism: pastga tushish */
+  N.D4,N.Eb4,N.F4,N.G4, N.A4,N.Bb4,N.C5,N.D5, N.C5,N.Bb4,N.A4,N.G4, N.Bb4,N.A4,N.Bb4,N.G4
+];
+
+function bell(fr,t,v,len){
+ [[1,1],[2.76,.32],[5.4,.12]].forEach(function(p){
+  var o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=fr*p[0];
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*p[1],t+.008);
+  g.gain.exponentialRampToValueAtTime(.0001,t+len+.2);
+  o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+len+.3)})}
+
+function pad(fr,t,len){
+ var o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();
+ o.type="triangle";o.frequency.value=fr;f.type="lowpass";f.frequency.value=650;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045,t+len*.4);g.gain.linearRampToValueAtTime(0,t+len);
+ o.connect(f);f.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+len+.1)}
+
+function tick(){
+ while(nextT<ac.currentTime+.4){
+  var s=step%64,gap=.19;
+  bell(OST[s%4],nextT,.13,1.0);
+  if(s%16===0){pad(196,nextT,3.1);pad(233.08,nextT,3.1);pad(293.66,nextT,3.1)}
+  var m=MEL[s];
+  if(m)bell(m,nextT,.15,1.2);
+  nextT+=gap;step++}}
+
+function play(){
+ if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C()}
+ if(ac.state==="suspended")ac.resume();
+ if(!on){on=true;nextT=ac.currentTime+.1;timer=setInterval(tick,95);$("mus").textContent="🔔"}}
+function stop(){on=false;clearInterval(timer);$("mus").textContent="🔕"}
+$("mus").addEventListener("click",function(){on?stop():play()});
+$("open").addEventListener("click",function(){
+ try{play()}catch(e){}
+ $("intro").classList.add("gone");$("mus").style.display="block";
+ setTimeout(function(){$("intro").style.display="none"},900)});
+
+/* Tanlov va Telegramga yuborish */
+var gs=$("guest"),ot=$("other"),dt=$("date"),tm=$("time"),nt=$("note"),sd=$("send"),hn=$("hint"),pv=$("preview");
+function txt(){
+ var l=chosen.slice(),o=ot.value.trim();if(o)l.push(o);if(!l.length)return"";
+ var gName=gs.value.trim();
+ var t=gName?("Salom! Men "+gName+" 🌸\n"):("Salom! 🌸\n");
+ t+="Taklifingizga javobim: "+l.join(", ")+" ✨";
+ if(dt.value){var p=dt.value.split("-");t+="\n📅 Kun: "+p[2]+"."+p[1]+"."+p[0]}
+ if(tm.value)t+="\n⏰ Soat: "+tm.value;
+ var n=nt.value.trim();if(n)t+="\n💬 Izoh: "+n;
+ return t;
+}
+function rf(){var t=txt();
+if(t){sd.setAttribute("aria-disabled","false");sd.href="https://t.me/"+TG+"?text="+encodeURIComponent(t);
+hn.textContent="Tugmani bosing, Telegram ochiladi va xabar tayyor turadi";pv.style.display="block";pv.textContent=t}
+else{sd.setAttribute("aria-disabled","true");sd.href="#";hn.textContent="Avval kamida bitta variantni tanlang";pv.style.display="none";pv.textContent=""}}
+
+document.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){
+var v=b.getAttribute("data-v"),i=chosen.indexOf(v);
+if(i>=0){chosen.splice(i,1);b.setAttribute("aria-pressed","false")}else{chosen.push(v);b.setAttribute("aria-pressed","true")}rf()})});
+[gs,ot,dt,tm,nt].forEach(function(e){e.addEventListener("input",rf)});
+
+$("copy").addEventListener("click",function(){var t=txt();if(!t){hn.textContent="Avval variant tanlang";return}
+try{navigator.clipboard.writeText(t).then(function(){hn.textContent="Nusxalandi ✅ Endi Telegramda @"+TG+" ga yuboring"},function(){hn.textContent="Nusxalab bo‘lmadi, xabarni qo‘lda belgilang"})}catch(e){hn.textContent="Nusxalab bo‘lmadi, xabarni qo‘lda belgilang"}});
+})();
+</script>
+</body>
+</html>
