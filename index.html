@@ -73,6 +73,9 @@ background:linear-gradient(170deg,#1b0f2e,#3a1442 55%,#6b1f4d);transition:opacit
 <div class="lights" id="lights"></div>
 <button id="mus" type="button" aria-label="Musiqa">🔔</button>
 
+<!-- Repozitoriyga music.mp3 yuklasangiz o'sha fayl chalinadi; bo'lmasa orkestr/qo'ng'iroqcha ohangi chalinadi -->
+<audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+
 <div id="intro">
   <div class="env">💌</div>
   <h2>Sizga maxsus maktub bor</h2>
@@ -131,48 +134,82 @@ for(var n=0;n<70;n++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random(
 fl.forEach(function(p){p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>H+5){p.y=-5;p.x=Math.random()*W}
 cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()});requestAnimationFrame(f)})();
 
-/* Musiqa: Carol of the Bells to'liqroq ohangi */
+/* Boyitilgan orkestr + qo'ng'iroqcha ohangi (audio fayl bo'lmasa) */
+var audioEl=$("bgMusic"),useFile=false;
 var ac=null,on=false,timer=null,step=0,nextT=0;
-var N={D4:293.66,Eb4:311.13,F4:349.23,Fs4:369.99,G4:392.00,A4:440.00,Bb4:466.16,C5:523.25,D5:587.33,Eb5:622.25,F5:698.46,Fs5:739.99,G5:783.99,A5:880.00,Bb5:932.33};
-var OST=[N.Bb4,N.A4,N.Bb4,N.G4]; /* Asosiy takrorlanuvchi motif (Bb A Bb G) */
+var N={G3:196.00,Bb3:233.08,D4:293.66,Eb4:311.13,F4:349.23,Fs4:369.99,G4:392.00,A4:440.00,Bb4:466.16,C5:523.25,D5:587.33,Eb5:622.25,F5:698.46,Fs5:739.99,G5:783.99,A5:880.00,Bb5:932.33};
+var OST=[N.Bb4,N.A4,N.Bb4,N.G4];
 var MEL=[
-  /* 1-qism: pauza */
-  0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0,
-  /* 2-qism: yuqori ohang */
-  N.D5,N.C5,N.D5,N.Bb4, N.D5,N.C5,N.D5,N.Bb4, N.D5,N.C5,N.D5,N.Bb4, N.D5,N.C5,N.D5,N.Bb4,
-  /* 3-qism: avj nuqtasi */
-  N.G5,N.F5,N.Eb5,N.D5, N.F5,N.Eb5,N.D5,N.C5, N.Eb5,N.D5,N.C5,N.Bb4, N.D5,N.C5,N.D5,N.G4,
-  /* 4-qism: pastga tushish */
-  N.D4,N.Eb4,N.F4,N.G4, N.A4,N.Bb4,N.C5,N.D5, N.C5,N.Bb4,N.A4,N.G4, N.Bb4,N.A4,N.Bb4,N.G4
+  N.D5,N.C5,N.D5,N.Bb4, N.D5,N.C5,N.D5,N.Bb4, N.G5,N.F5,N.Eb5,N.D5, N.F5,N.Eb5,N.D5,N.C5,
+  N.Eb5,N.D5,N.C5,N.Bb4, N.D5,N.C5,N.D5,N.G4, N.G5,N.G5,N.F5,N.Eb5, N.D5,N.C5,N.Bb4,N.A4,
+  N.D5,N.Eb5,N.F5,N.G5, N.A5,N.G5,N.F5,N.Eb5, N.D5,N.C5,N.Bb4,N.A4, N.G4,N.A4,N.Bb4,N.G4,
+  N.Bb5,N.A5,N.Bb5,N.G5, N.G5,N.F5,N.Eb5,N.D5, N.Eb5,N.D5,N.C5,N.Bb4, N.D5,N.C5,N.D5,N.G4
 ];
 
 function bell(fr,t,v,len){
- [[1,1],[2.76,.32],[5.4,.12]].forEach(function(p){
+ [[1,1],[2,0.45],[2.76,.32],[5.4,.12]].forEach(function(p){
   var o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=fr*p[0];
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*p[1],t+.008);
-  g.gain.exponentialRampToValueAtTime(.0001,t+len+.2);
-  o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+len+.3)})}
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*p[1],t+.01);
+  g.gain.exponentialRampToValueAtTime(.0001,t+len+.25);
+  o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+len+.35)})}
 
-function pad(fr,t,len){
- var o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();
- o.type="triangle";o.frequency.value=fr;f.type="lowpass";f.frequency.value=650;
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045,t+len*.4);g.gain.linearRampToValueAtTime(0,t+len);
- o.connect(f);f.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+len+.1)}
+function stringVoice(fr,t,v,len){
+ var o1=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();
+ o1.type="sawtooth";o2.type="triangle";
+ o1.frequency.value=fr;o2.frequency.value=fr*1.003;
+ f.type="lowpass";f.frequency.setValueAtTime(1400,t);f.frequency.exponentialRampToValueAtTime(550,t+len);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+0.04);g.gain.exponentialRampToValueAtTime(0.0008,t+len);
+ o1.connect(f);o2.connect(f);f.connect(g);g.connect(ac.destination);
+ o1.start(t);o2.start(t);o1.stop(t+len+.05);o2.stop(t+len+.05)}
+
+function chordPad(freqs,t,len){
+ freqs.forEach(function(fr){
+  var o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();
+  o.type="sawtooth";o.frequency.value=fr;
+  f.type="lowpass";f.frequency.value=620;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.032,t+len*.35);g.gain.linearRampToValueAtTime(0.0005,t+len);
+  o.connect(f);f.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+len+.1)})}
 
 function tick(){
- while(nextT<ac.currentTime+.4){
-  var s=step%64,gap=.19;
-  bell(OST[s%4],nextT,.13,1.0);
-  if(s%16===0){pad(196,nextT,3.1);pad(233.08,nextT,3.1);pad(293.66,nextT,3.1)}
+ while(nextT<ac.currentTime+.45){
+  var s=step%64,gap=.175;
+  var phrase=Math.floor(s/16);
+  bell(OST[s%4],nextT,.11,.95);
+  if(s%8===0){
+   if(phrase===0||phrase===2)chordPad([N.G3,N.Bb3,N.D4],nextT,1.45);
+   else if(phrase===1)chordPad([N.Eb4/2,N.G4/2,N.Bb4/2],nextT,1.45);
+   else chordPad([N.D4/2,N.Fs4/2,N.A4/2],nextT,1.45);
+  }
   var m=MEL[s];
-  if(m)bell(m,nextT,.15,1.2);
+  if(m){
+   bell(m,nextT,.14,1.1);
+   if(phrase>=1)stringVoice(m,nextT,.065,.42);
+  }
   nextT+=gap;step++}}
 
-function play(){
+function startSynth(){
  if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C()}
  if(ac.state==="suspended")ac.resume();
- if(!on){on=true;nextT=ac.currentTime+.1;timer=setInterval(tick,95);$("mus").textContent="🔔"}}
-function stop(){on=false;clearInterval(timer);$("mus").textContent="🔕"}
+ if(!on){on=true;nextT=ac.currentTime+.1;timer=setInterval(tick,85);$("mus").textContent="🔔"}}
+
+function stopSynth(){on=false;clearInterval(timer);$("mus").textContent="🔕"}
+
+function play(){
+ if(audioEl && audioEl.getAttribute("src")){
+  var p=audioEl.play();
+  if(p && typeof p.then==="function"){
+   p.then(function(){useFile=true;on=true;$("mus").textContent="🔔"}).catch(function(){useFile=false;startSynth()});
+   return;
+  }
+ }
+ startSynth();
+}
+
+function stop(){
+ if(useFile && audioEl){audioEl.pause();on=false;$("mus").textContent="🔕";return;}
+ stopSynth();
+}
+
 $("mus").addEventListener("click",function(){on?stop():play()});
 $("open").addEventListener("click",function(){
  try{play()}catch(e){}
